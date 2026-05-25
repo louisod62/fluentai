@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FluентAI — Репетитор английского с ИИ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#06090f;--navy2:#0d1220;--navy3:#151d2e;
+  --gold:#c9a84c;--gold2:#e8c96a;
+  --cream:#f5f0e8;--muted:#8a93a8;
+  --border:rgba(201,168,76,0.22);
+  --red:#e24b4a;
+}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--navy);color:var(--cream);overflow-x:hidden}
+h1,h2{font-family:'Playfair Display',serif}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 2.5rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(6,9,15,.97);backdrop-filter:blur(8px);z-index:100}
+.logo{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--gold)}
+.logo b{color:var(--cream);font-weight:400}
+.nav-r{display:flex;gap:2rem;align-items:center}
+.nav-r a{color:var(--muted);text-decoration:none;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;transition:color .2s}
+.nav-r a:hover{color:var(--gold)}
+.btn-g{background:var(--gold);color:var(--navy);border:none;padding:.45rem 1.2rem;border-radius:2px;font-size:.8rem;font-weight:500;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;transition:background .2s}
+.btn-g:hover{background:var(--gold2)}
+
+.hero{max-width:1080px;margin:0 auto;padding:6rem 2.5rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:start}
+.badge{display:inline-block;border:1px solid var(--border);color:var(--gold);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .9rem;margin-bottom:1.4rem}
+.hero h1{font-size:2.9rem;line-height:1.13;font-weight:400;margin-bottom:1.1rem}
+.hero h1 em{color:var(--gold)}
+.hero p{color:var(--muted);font-size:.92rem;line-height:1.8;font-weight:300;margin-bottom:1.8rem}
+.ctas{display:flex;gap:.8rem}
+.btn-p{background:var(--gold);color:var(--navy);border:none;padding:.72rem 1.7rem;border-radius:2px;font-family:'IBM Plex Sans',sans-serif;font-size:.82rem;font-weight:500;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;transition:background .2s}
+.btn-p:hover{background:var(--gold2)}
+.btn-o{background:transparent;color:var(--cream);border:1px solid rgba(245,240,232,.2);padding:.72rem 1.3rem;border-radius:2px;font-family:'IBM Plex Sans',sans-serif;font-size:.82rem;cursor:pointer;transition:all .2s}
+.btn-o:hover{border-color:var(--gold);color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border)}
+.sn{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold);display:block}
+.sl{font-size:.71rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:.15rem}
+
+.demo-card{background:var(--navy2);border:1px solid var(--border);border-radius:4px;display:flex;flex-direction:column;overflow:hidden}
+.demo-hd{padding:.9rem 1.2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.7rem}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.demo-hd span{font-size:.74rem;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.chat{padding:1rem;display:flex;flex-direction:column;gap:.75rem;height:320px;overflow-y:auto}
+.chat::-webkit-scrollbar{width:4px}
+.chat::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.m{max-width:88%;padding:.7rem 1rem;border-radius:2px;font-size:.84rem;line-height:1.65;word-break:break-word}
+.m-u{background:var(--navy3);align-self:flex-end;border:1px solid var(--border)}
+.m-a{background:rgba(201,168,76,.06);align-self:flex-start;border:1px solid rgba(201,168,76,.14)}
+.corr{color:var(--gold);font-size:.79rem;display:block;margin-top:.45rem;padding-top:.4rem;border-top:1px solid rgba(201,168,76,.18);font-style:italic}
+.err-msg{color:var(--red);font-size:.82rem}
+.inp-row{display:flex;gap:.6rem;padding:.85rem 1rem;border-top:1px solid var(--border)}
+#inp{flex:1;background:var(--navy3);border:1px solid var(--border);color:var(--cream);padding:.58rem .9rem;font-family:'IBM Plex Sans',sans-serif;font-size:.84rem;border-radius:2px;outline:none;min-width:0;transition:border-color .2s}
+#inp::placeholder{color:var(--muted)}
+#inp:focus{border-color:var(--gold)}
+#btn{background:var(--gold);color:var(--navy);border:none;padding:.58rem 1.1rem;border-radius:2px;font-family:'IBM Plex Sans',sans-serif;font-size:.84rem;font-weight:500;cursor:pointer;transition:background .2s;flex-shrink:0}
+#btn:hover{background:var(--gold2)}
+#btn:disabled{opacity:.4;cursor:default}
+.typing{display:flex;gap:4px;align-items:center;padding:.3rem 0}
+.typing span{width:5px;height:5px;background:var(--gold);border-radius:50%;animation:bop .9s infinite}
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+
+.section{max-width:1080px;margin:0 auto;padding:5rem 2.5rem}
+.sec-lbl{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.sec-h{font-size:2.1rem;font-weight:400;margin-bottom:2.8rem}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.fc{padding:1.7rem;border:1px solid var(--border);background:var(--navy2);border-radius:2px;transition:border-color .25s,transform .2s}
+.fc:hover{border-color:var(--gold);transform:translateY(-3px)}
+.fi{font-size:1.4rem;color:var(--gold);margin-bottom:.9rem}
+.fc h3{font-size:.93rem;font-weight:500;margin-bottom:.45rem;font-family:'IBM Plex Sans',sans-serif}
+.fc p{font-size:.8rem;color:var(--muted);line-height:1.7;font-weight:300}
+
+.pricing-sec{background:var(--navy2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5rem 2.5rem}
+.pricing-in{max-width:1080px;margin:0 auto}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.8rem}
+.pl{padding:1.8rem;border:1px solid var(--border);border-radius:2px;background:var(--navy);position:relative}
+.pl.hot{border-color:var(--gold)}
+.pbadge{position:absolute;top:-.65rem;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--navy);font-size:.68rem;font-weight:500;padding:.2rem .75rem;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;border-radius:1px}
+.pn{font-size:.71rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.7rem}
+.pp{font-family:'Playfair Display',serif;font-size:2.2rem;margin-bottom:.25rem}
+.pp sub{font-size:.9rem;font-family:'IBM Plex Sans',sans-serif;color:var(--muted);font-weight:300;vertical-align:middle}
+.per{font-size:.75rem;color:var(--muted);margin-bottom:1.4rem}
+.pf{list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.7rem}
+.pf li{font-size:.8rem;color:var(--muted);display:flex;gap:.5rem;font-weight:300}
+.pf li::before{content:'—';color:var(--gold);flex-shrink:0}
+.pb{width:100%;padding:.7rem;border-radius:2px;font-family:'IBM Plex Sans',sans-serif;font-size:.8rem;font-weight:500;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;transition:all .2s}
+.pb-o{background:transparent;border:1px solid var(--border);color:var(--cream)}
+.pb-o:hover{border-color:var(--gold);color:var(--gold)}
+.pb-gold{background:var(--gold);border:1px solid var(--gold);color:var(--navy)}
+.pb-gold:hover{background:var(--gold2)}
+
+footer{padding:2.5rem;text-align:center;border-top:1px solid var(--border);color:var(--muted);font-size:.77rem}
+footer span{color:var(--gold)}
+hr{border:none;border-top:1px solid var(--border);margin:0 2.5rem}
+
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;gap:2.5rem;padding:3rem 1.2rem 2rem}
+  .hero h1{font-size:2.1rem}
+  .fg,.pg{grid-template-columns:1fr}
+  nav{padding:1rem 1.2rem}
+  .nav-r a{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Fluent<b>AI</b></div>
+  <div class="nav-r">
+    <a href="#features">Возможности</a>
+    <a href="#pricing">Цены</a>
+    <button class="btn-g" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">Попробовать</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div>
+    <div class="badge">✦ AI-репетитор нового поколения</div>
+    <h1>Говори по-английски<br><em>уверенно</em> и свободно</h1>
+    <p>Персональный ИИ-репетитор, который исправляет английский в реальном времени, объясняет грамматику по-русски и подстраивается под ваш уровень. Доступен 24/7.</p>
+    <div class="ctas">
+      <button class="btn-p" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">Начать бесплатно</button>
+      <button class="btn-o" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Узнать больше →</button>
+    </div>
+    <div class="stats">
+      <div><span class="sn">50k+</span><span class="sl">Пользователей</span></div>
+      <div><span class="sn">96%</span><span class="sl">Довольных</span></div>
+      <div><span class="sn">24/7</span><span class="sl">Доступен</span></div>
+    </div>
+  </div>
+
+  <div class="demo-card" id="demo">
+    <div class="demo-hd">
+      <div class="dot"></div>
+      <span>Демо — попробуйте прямо сейчас</span>
+    </div>
+    <div class="chat" id="chat">
+      <div class="m m-a">
+        Hello! I'm your AI English tutor 👋<br><br>
+        Write anything in English — even with mistakes! I'll correct you and explain in Russian.
+        <span class="corr">Привет! Пишите по-английски — я исправлю ошибки и объясню правила по-русски.</span>
+      </div>
+    </div>
+    <div class="inp-row">
+      <input type="text" id="inp" placeholder="e.g. I go to shop yesterday…" onkeydown="if(event.key==='Enter')send()">
+      <button id="btn" onclick="send()">Send ↑</button>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<div class="section" id="features">
+  <div class="sec-lbl">Возможности</div>
+  <h2 class="sec-h">Всё, что нужно для прогресса</h2>
+  <div class="fg">
+    <div class="fc"><div class="fi">✎</div><h3>Коррекция в реальном времени</h3><p>Каждая ошибка исправляется мгновенно с объяснением правила по-русски.</p></div>
+    <div class="fc"><div class="fi">◈</div><h3>Разговорная практика</h3><p>Интервью, переговоры, повседневные ситуации. Pratique sans peur de se tromper.</p></div>
+    <div class="fc"><div class="fi">◎</div><h3>Словарный запас</h3><p>Новые слова и идиомы в контексте: IT, бизнес, путешествия, наука.</p></div>
+    <div class="fc"><div class="fi">◷</div><h3>Адаптация под уровень</h3><p>От A1 до C2. Система отслеживает прогресс и предлагает упражнения по слабым местам.</p></div>
+    <div class="fc"><div class="fi">⊞</div><h3>Объяснения по-русски</h3><p>Грамматика и культурный контекст всегда на родном языке, понятно и без воды.</p></div>
+    <div class="fc"><div class="fi">↗</div><h3>Доступно везде</h3><p>Браузер, телефон, планшет. Никаких установок. 10 минут в день — и прогресс заметен.</p></div>
+  </div>
+</div>
+
+<div class="pricing-sec" id="pricing">
+  <div class="pricing-in">
+    <div class="sec-lbl">Тарифы</div>
+    <h2 class="sec-h" style="margin-bottom:0">Простые цены, честный результат</h2>
+    <div class="pg">
+      <div class="pl">
+        <div class="pn">Базовый</div>
+        <div class="pp">0 <sub>₽</sub></div>
+        <div class="per">Всегда бесплатно</div>
+        <ul class="pf"><li>5 сообщений в день</li><li>Коррекция ошибок</li><li>Уровни A1–B1</li></ul>
+        <button class="pb pb-o">Начать →</button>
+      </div>
+      <div class="pl hot">
+        <div class="pbadge">Популярный</div>
+        <div class="pn">Pro</div>
+        <div class="pp">799 <sub>₽</sub></div>
+        <div class="per">в месяц · отмена в любой момент</div>
+        <ul class="pf"><li>Безлимитные сообщения</li><li>Все уровни A1–C2</li><li>Ролевые сценарии</li><li>История прогресса</li><li>Словарные карточки</li></ul>
+        <button class="pb pb-gold">7 дней бесплатно →</button>
+      </div>
+      <div class="pl">
+        <div class="pn">Бизнес</div>
+        <div class="pp">1 990 <sub>₽</sub></div>
+        <div class="per">в месяц · до 5 пользователей</div>
+        <ul class="pf"><li>Всё из Pro</li><li>Деловой английский</li><li>Отчёты по прогрессу</li><li>Корпоративные сценарии</li></ul>
+        <button class="pb pb-o">Связаться →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2025 <span>FluентAI</span> · Учи английский с ИИ · Сделано с ♥</footer>
+
+<script>
+const chat = document.getElementById('chat');
+const inp  = document.getElementById('inp');
+const btn  = document.getElementById('btn');
+let hist = [];
+
+function addMsg(html, who) {
+  const d = document.createElement('div');
+  d.className = 'm ' + (who === 'u' ? 'm-u' : 'm-a');
+  d.innerHTML = html;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function showTyping() {
+  const d = document.createElement('div');
+  d.className = 'm m-a'; d.id = 'typ';
+  d.innerHTML = '<div class="typing"><span></span><span></span><span></span></div>';
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+async function send() {
+  const txt = inp.value.trim();
+  if (!txt || btn.disabled) return;
+  inp.value = ''; btn.disabled = true;
+  addMsg(txt, 'u');
+  hist.push({ role: 'user', content: txt });
+  showTyping();
+
+  try {
+    const r = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ messages: hist })
+    });
+    const data = await r.json();
+    document.getElementById('typ')?.remove();
+
+    if (data.error) {
+      addMsg('<span class="err-msg">⚠ ' + (data.error.message || data.error) + '</span>', 'a');
+    } else {
+      const raw = data.content?.[0]?.text || '...';
+      hist.push({ role: 'assistant', content: raw });
+      const fmt = raw
+        .replace(/✎\s*(.+?)\s*—\s*(.+)/g, '<span class="corr">✎ $1 — $2</span>')
+        .replace(/\n/g, '<br>');
+      addMsg(fmt, 'a');
+    }
+  } catch(e) {
+    document.getElementById('typ')?.remove();
+    addMsg('<span class="err-msg">⚠ ' + e.message + '</span>', 'a');
+  }
+
+  btn.disabled = false;
+  inp.focus();
+}
+</script>
+</body>
+</html>
